@@ -868,10 +868,10 @@ static int32_t scroll_up_cmd(struct command_ctx ctx, int argc,
     amount = height - 3;
   }
 
+  uint32_t before = bv->scroll.line;
   buffer_view_scroll_backward(bv, amount);
 
-  if (bv->dot.line < bv->scroll.line ||
-      bv->dot.line >= bv->scroll.line + height) {
+  if (bv->scroll.line != before) {
     bv->dot.line = bv->scroll.line + height / 2;
   }
 
@@ -898,10 +898,10 @@ static int32_t scroll_down_cmd(struct command_ctx ctx, int argc,
     amount = height - 3;
   }
 
+  uint32_t before = bv->scroll.line;
   buffer_view_scroll_forward(bv, amount);
 
-  if (bv->dot.line < bv->scroll.line ||
-      bv->dot.line >= bv->scroll.line + height) {
+  if (bv->scroll.line != before) {
     bv->dot.line = bv->scroll.line + height / 2;
   }
 
